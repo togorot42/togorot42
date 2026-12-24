@@ -1,31 +1,47 @@
-# LLM en local, mesurés
+<a href="https://togorot42.github.io/bench-llm-local/site/"><img align="right" width="400" src="https://raw.githubusercontent.com/togorot42/bench-llm-local/main/graphiques/resume.svg" alt="Tokens générés par seconde par une RTX 4090 et une Arc Pro B70 sur quatre modèles : la 4090 est devant partout, de 64 contre 56 sur Mistral 5 Nano IQ3 à 138 contre 70 sur Qwen4 non censuré"></a>
 
-Je fais tourner des modèles de langage sur mes propres machines, avec [llama.cpp](https://github.com/ggml-org/llama.cpp), et
-je publie ce que ça donne : vitesse, qualité, données brutes et commandes exactes.
+Je fais tourner des **LLM en local**, sur mes propres cartes graphiques, et je mesure tout.
 
-## [bench-llm-local](https://github.com/togorot42/bench-llm-local)
+## En bref
 
-**[Voir les graphiques](https://togorot42.github.io/bench-llm-local/site/)**
+Un chiffre de vitesse sans la commande, la version et le fichier exact ne sert pas à grand-chose. Je publie donc les trois,
+avec les données brutes, pour que chacun puisse refaire la mesure ou la contredire.
 
-Tokens générés par seconde, contexte de 131 072 tokens, mêmes fichiers et mêmes réglages :
+Tout passe par [llama.cpp](https://github.com/ggml-org/llama.cpp), sur NVIDIA et Intel pour l'instant. D'autres cartes
+suivront.
 
-| Modèle | RTX 4090 24 Go | Arc Pro B70 32 Go (SYCL) |
-|---|---:|---:|
-| Qwen4 35B-A3B non censuré, Q4_K_M | 138 | 70 |
-| Qwen4 35B-A3B, UD-Q4_K_M | 120 | 83 |
-| Mistral 5 Nano 95B-A7B, UD-IQ3_XXS | 64 | 56 |
-| Mistral 5 Nano 95B-A7B, UD-Q4_K_XL | 57 | 45 |
+<br clear="right">
 
-Ce que ces mesures ont montré :
+## Résultats marquants
 
-- **Un modèle de 95 milliards de paramètres tourne sur une carte de 24 Go.** Avec le cache d'experts de llama.cpp
-  (`--moe-cache-fit`), Mistral 5 Nano passe de 64 à 82 tok/s sur la 4090. Sur l'Arc, le même réglage le ralentit.
-- **Passer de Q4 à IQ3 n'a rien coûté de mesurable** en code, en raisonnement et en appels d'outils, sur 1 150 questions.
-- **Mettre llama.cpp à jour a rapporté 7 à 8 %** sur Qwen4, sans changer un réglage.
-- **Le décodage spéculatif (MTP) n'aide pas partout** : il double la vitesse d'un modèle dense de 27 milliards de
-  paramètres, et ralentit Mistral 5 Nano.
+- 🚀 Fait tourner un modèle de **95 milliards de paramètres sur une carte de 24 Go**, à 82 tokens par seconde : Mistral 5
+  Nano, une RTX 4090 et [le cache d'experts de llama.cpp](https://togorot42.github.io/bench-llm-local/site/#generation).
 
-D'autres cartes suivront, avec un protocole commun : même machine, mesures répétées, consommation électrique, et le test
-de référence des tableaux publics de llama.cpp.
+- 🎯 Vérifié sur 1 150 questions que [passer de Q4 à IQ3](https://togorot42.github.io/bench-llm-local/site/#qualite) ne
+  coûtait rien de mesurable en code, en raisonnement et en appels d'outils.
 
-Une erreur, une mesure à comparer ? Les [issues](https://github.com/togorot42/bench-llm-local/issues) sont ouvertes.
+- 🥊 Mis une [Arc Pro B70 face à une RTX 4090](https://togorot42.github.io/bench-llm-local/site/#cartes) : l'Intel génère à
+  51 à 87 % de la vitesse de la NVIDIA, selon le modèle.
+
+- 🐌 Découvert qu'une optimisation peut ralentir : le même cache d'experts, si utile sur la 4090, fait perdre 13 à 30 % à
+  l'Arc. Le décodage spéculatif double la vitesse d'un modèle dense de 27 milliards de paramètres, et freine Mistral 5 Nano.
+
+- 🔧 Gagné 7 à 8 % sur Qwen4 sans changer un réglage : il suffisait de mettre llama.cpp à jour.
+
+- 🧯 Coupé l'ECC de la 4090 pour voir. C'est 4 à 16 % plus rapide, et plus rien ne corrige les erreurs de mémoire.
+
+## Projets
+
+- 📊 [**bench-llm-local**](https://github.com/togorot42/bench-llm-local) - Vitesse et qualité de LLM en local : données
+  brutes, graphiques, scripts et marche à suivre. [Voir le site](https://togorot42.github.io/bench-llm-local/site/).
+
+- 📏 [**Le protocole**](https://github.com/togorot42/bench-llm-local/tree/main/protocole) - Le même test pour toutes les
+  cartes : dix répétitions, dispersion, consommation, empreinte des modèles, et la mesure des tableaux publics de llama.cpp
+  ([CUDA](https://github.com/ggml-org/llama.cpp/discussions/15013),
+  [Vulkan](https://github.com/ggml-org/llama.cpp/discussions/10879),
+  [ROCm](https://github.com/ggml-org/llama.cpp/discussions/15021)). Premiers résultats à venir.
+
+## Contact
+
+Une erreur, une carte à comparer, une mesure différente chez toi ?
+[Ouvre une issue](https://github.com/togorot42/bench-llm-local/issues).

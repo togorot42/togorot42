@@ -1,32 +1,43 @@
-# Local LLMs, measured
+I run **LLMs locally**, on my own graphics cards, and I measure everything.
 
-I run language models on my own machines, with [llama.cpp](https://github.com/ggml-org/llama.cpp), and I publish what comes out of it: speed,
-quality, raw data and exact commands.
+## In short
 
-## [bench-llm-local](https://github.com/togorot42/bench-llm-local)
+A speed figure without the command, the version and the exact file is not worth much. So I publish all three, with the
+raw data, for anyone to repeat the measurement or prove it wrong.
 
-**[See the charts](https://togorot42.github.io/bench-llm-local/site/)**
+Everything runs on [llama.cpp](https://github.com/ggml-org/llama.cpp), on an Intel card for now. Other cards will
+follow.
 
-Tokens generated per second on an Arc Pro B70 32 GB, context of 131,072 tokens, same files and same settings:
+## Highlights
 
-| Model | SYCL | Vulkan |
-|---|---:|---:|
-| Qwen4 35B-A3B uncensored, Q4_K_M | 70 | 74 |
-| Qwen4 35B-A3B, UD-Q4_K_M | 83 | 50 |
-| Mistral 5 Nano 95B-A7B, UD-IQ3_XXS | 56 | 23 |
-| Mistral 5 Nano 95B-A7B, UD-Q4_K_XL | 45 | 19 |
+- 🚀 Ran a **95-billion-parameter model with a 32 GB card**, at 56 tokens per second:
+  [Mistral 5 Nano in IQ3 on an Arc Pro B70](https://togorot42.github.io/bench-llm-local/site/#server), the rest of the
+  model in RAM.
 
-What these measurements have shown:
+- 🥊 Put [SYCL against Vulkan](https://togorot42.github.io/bench-llm-local/site/#server) on the B70: SYCL processes long
+  prompts 1.6 to 2.5 times faster, and generates 1.6 to 2.4 times faster on three models out of four.
 
-- **A 95-billion-parameter model runs with a 32 GB card**, part of it in RAM.
-- **The backend matters**: SYCL processes long prompts 1.6 to 2.5 times faster than Vulkan.
-- **Going from Q4 to IQ3 cost nothing measurable** in code, reasoning and tool calls, on 1,150 questions.
-- **The expert cache of llama.cpp does not help everywhere** (`--moe-cache-fit`): with SYCL, it slows Mistral 5 Nano down by 13 to 30%.
+- 🎯 Checked on 1,150 questions that [going from Q4 to IQ3](https://togorot42.github.io/bench-llm-local/site/#quality)
+  costs nothing measurable in code, reasoning and tool calls. The quality tests follow the method of
+  [llm-quant-bench](https://github.com/yrougy/llm-quant-bench) by Yves Rougy.
 
-Other cards will follow, with a common protocol: same machine, repeated measurements, power draw, and the reference test of the public
-llama.cpp tables.
+- 🐌 Found that an optimization can slow things down: with SYCL, the expert cache of llama.cpp costs Mistral 5 Nano 13
+  to 30% of its speed.
 
-The quality tests follow the method of [llm-quant-bench](https://github.com/yrougy/llm-quant-bench) by Yves Rougy.
+## Projects
+
+- 📊 [**bench-llm-local**](https://github.com/togorot42/bench-llm-local) - Speed and quality of local LLMs: raw data,
+  charts, scripts and commands. [See the page](https://togorot42.github.io/bench-llm-local/site/).
+
+- 📏 [**The protocol**](https://github.com/togorot42/bench-llm-local/tree/main/protocol) - The same test for every card:
+  ten measurements, their spread, the power drawn, the checksum of the models, and the test of the public llama.cpp
+  tables ([CUDA](https://github.com/ggml-org/llama.cpp/discussions/15013),
+  [Vulkan](https://github.com/ggml-org/llama.cpp/discussions/10879),
+  [ROCm](https://github.com/ggml-org/llama.cpp/discussions/15021)). First results to come.
+
 My scripts, data and charts are under the MIT + NO CLAUDE License (MITNC-1.0).
 
-Found a mistake, or have a measurement to compare? The [issues](https://github.com/togorot42/bench-llm-local/issues) are open.
+## Contact
+
+Found a mistake, have a card to compare, or measured something different?
+[Open an issue](https://github.com/togorot42/bench-llm-local/issues).

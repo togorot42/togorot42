@@ -4,27 +4,21 @@ Je fais tourner des **LLM en local**, sur mes propres cartes graphiques, et je m
 
 ## En bref
 
-Un chiffre de vitesse sans la commande, la version et le fichier exact ne sert pas à grand-chose. Je publie donc les trois,
-avec les données brutes, pour que chacun puisse refaire la mesure ou la contredire.
+Un chiffre de vitesse sans la commande, la version et le fichier exact ne sert pas à grand-chose. Je publie donc les trois, avec les données brutes, pour que chacun puisse refaire la mesure ou la contredire.
 
-Tout passe par [llama.cpp](https://github.com/ggml-org/llama.cpp), sur NVIDIA et Intel pour l'instant. D'autres cartes
-suivront.
+Tout passe par [llama.cpp](https://github.com/ggml-org/llama.cpp), sur NVIDIA et Intel pour l'instant. D'autres cartes suivront.
 
 <br clear="right">
 
 ## Résultats marquants
 
-- 🚀 Fait tourner un modèle de **95 milliards de paramètres sur une carte de 24 Go**, à 82 tokens par seconde : Mistral 5
-  Nano, une RTX 4090 et [le cache d'experts de llama.cpp](https://togorot42.github.io/bench-llm-local/site/#generation).
+- 🚀 Fait tourner un modèle de **95 milliards de paramètres sur une carte de 24 Go**, à 82 tokens par seconde : Mistral 5 Nano, une RTX 4090 et [le cache d'experts de llama.cpp](https://togorot42.github.io/bench-llm-local/site/#generation).
 
-- 🎯 Vérifié sur 1 150 questions que [passer de Q4 à IQ3](https://togorot42.github.io/bench-llm-local/site/#qualite) ne
-  coûtait rien de mesurable en code, en raisonnement et en appels d'outils.
+- 🎯 Vérifié sur 1 150 questions que [passer de Q4 à IQ3](https://togorot42.github.io/bench-llm-local/site/#qualite) ne coûtait rien de mesurable en code, en raisonnement et en appels d'outils.
 
-- 🥊 Mis une [Arc Pro B70 face à une RTX 4090](https://togorot42.github.io/bench-llm-local/site/#cartes) : l'Intel génère à
-  51 à 87 % de la vitesse de la NVIDIA, selon le modèle.
+- 🥊 Mis une [Arc Pro B70 face à une RTX 4090](https://togorot42.github.io/bench-llm-local/site/#cartes) : l'Intel génère à 51 à 87 % de la vitesse de la NVIDIA, selon le modèle.
 
-- 🐌 Découvert qu'une optimisation peut ralentir : le même cache d'experts, si utile sur la 4090, fait perdre 13 à 30 % à
-  l'Arc. Le décodage spéculatif double la vitesse d'un modèle dense de 27 milliards de paramètres, et freine Mistral 5 Nano.
+- 🐌 Découvert qu'une optimisation peut ralentir : le même cache d'experts, si utile sur la 4090, fait perdre 13 à 30 % à l'Arc. Le décodage spéculatif double la vitesse d'un modèle dense de 27 milliards de paramètres, et freine Mistral 5 Nano.
 
 - 🔧 Gagné 7 à 8 % sur Qwen4 sans changer un réglage : il suffisait de mettre llama.cpp à jour.
 
@@ -32,16 +26,10 @@ suivront.
 
 ## Projets
 
-- 📊 [**bench-llm-local**](https://github.com/togorot42/bench-llm-local) - Vitesse et qualité de LLM en local : données
-  brutes, graphiques, scripts et marche à suivre. [Voir le site](https://togorot42.github.io/bench-llm-local/site/).
+- 📊 [**bench-llm-local**](https://github.com/togorot42/bench-llm-local) - Vitesse et qualité de LLM en local : données brutes, graphiques, scripts et marche à suivre. [Voir le site](https://togorot42.github.io/bench-llm-local/site/).
 
-- 📏 [**Le protocole**](https://github.com/togorot42/bench-llm-local/tree/main/protocole) - Le même test pour toutes les
-  cartes : dix répétitions, dispersion, consommation, empreinte des modèles, et la mesure des tableaux publics de llama.cpp
-  ([CUDA](https://github.com/ggml-org/llama.cpp/discussions/15013),
-  [Vulkan](https://github.com/ggml-org/llama.cpp/discussions/10879),
-  [ROCm](https://github.com/ggml-org/llama.cpp/discussions/15021)). Premiers résultats à venir.
+- 📏 [**Le protocole**](https://github.com/togorot42/bench-llm-local/tree/main/protocole) - Le même test pour toutes les cartes : dix répétitions, dispersion, consommation, empreinte des modèles, et la mesure des tableaux publics de llama.cpp ([CUDA](https://github.com/ggml-org/llama.cpp/discussions/15013), [Vulkan](https://github.com/ggml-org/llama.cpp/discussions/10879), [ROCm](https://github.com/ggml-org/llama.cpp/discussions/15021)). Premiers résultats à venir.
 
 ## Contact
 
-Une erreur, une carte à comparer, une mesure différente chez toi ?
-[Ouvre une issue](https://github.com/togorot42/bench-llm-local/issues).
+Une erreur, une carte à comparer, une mesure différente chez toi ? [Ouvre une issue](https://github.com/togorot42/bench-llm-local/issues).

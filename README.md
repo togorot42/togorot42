@@ -30,6 +30,12 @@ Tout passe par [llama.cpp](https://github.com/ggml-org/llama.cpp), sur NVIDIA et
 
 - 📏 [**Le protocole**](https://github.com/togorot42/bench-llm-local/tree/main/protocole) - Le même test pour toutes les cartes : dix répétitions, dispersion, consommation, empreinte des modèles, et la mesure des tableaux publics de llama.cpp ([CUDA](https://github.com/ggml-org/llama.cpp/discussions/15013), [Vulkan](https://github.com/ggml-org/llama.cpp/discussions/10879), [ROCm](https://github.com/ggml-org/llama.cpp/discussions/15021)). Premiers résultats à venir.
 
+## Fabricants, contactez-moi
+
+- 🤝 Vous voulez faire mesurer une carte graphique ou un accélérateur ? [Proposez-la ici](https://github.com/togorot42/bench-llm-local/issues/new?template=proposer-une-carte.yml). Même protocole pour tout le monde, résultats publiés tels quels, prêt ou don signalé.
+
+- 🇬🇧 *Hardware vendor? [Submit your card](https://github.com/togorot42/bench-llm-local/issues/new?template=proposer-une-carte.yml): same protocol for everyone, results published as measured, loans and donations disclosed.*
+
 ## Contact
 
-Une erreur, une carte à comparer, une mesure différente chez toi ? [Ouvre une issue](https://github.com/togorot42/bench-llm-local/issues).
+Une erreur, une mesure différente chez toi ? [Ouvre une issue](https://github.com/togorot42/bench-llm-local/issues).

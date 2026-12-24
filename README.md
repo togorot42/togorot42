@@ -16,6 +16,14 @@ Everything runs on [llama.cpp](https://github.com/ggml-org/llama.cpp), on an Int
 
 - 🐌 Found that an optimization can slow things down: with SYCL, the expert cache of llama.cpp costs Mistral 5 Nano 13 to 30% of its speed.
 
+## In charts
+
+<p align="center">
+<a href="https://togorot42.github.io/bench-llm-local/site/#server"><img width="49%" src="https://raw.githubusercontent.com/togorot42/bench-llm-local/1a803000277673e02b702dae2293aa0883f9b3ca/charts/b70-moe-generation.svg" alt="Tokens generated per second on the Arc Pro B70, with SYCL and Vulkan: Qwen4 and Mistral 5 Nano, four models"></a>
+<a href="https://togorot42.github.io/bench-llm-local/site/#server"><img width="49%" src="https://raw.githubusercontent.com/togorot42/bench-llm-local/1a803000277673e02b702dae2293aa0883f9b3ca/charts/b70-moe-prompt.svg" alt="Prompt tokens per second on the Arc Pro B70, with SYCL and Vulkan: Qwen4 and Mistral 5 Nano, four models"></a>
+<a href="https://togorot42.github.io/bench-llm-local/site/#quality"><img width="49%" src="https://raw.githubusercontent.com/togorot42/bench-llm-local/1a803000277673e02b702dae2293aa0883f9b3ca/charts/quality.svg" alt="Questions passed by Mistral 5 Nano in Q4 and IQ3: code, reasoning, tool calls"></a>
+</p>
+
 ## Projects
 
 - 📊 [**bench-llm-local**](https://github.com/togorot42/bench-llm-local) - Speed and quality of local LLMs: raw data, charts, scripts and commands. [See the page](https://togorot42.github.io/bench-llm-local/site/).

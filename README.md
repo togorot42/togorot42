@@ -24,6 +24,15 @@ Tout passe par [llama.cpp](https://github.com/ggml-org/llama.cpp), sur NVIDIA et
 
 - 🧯 Coupé l'ECC de la 4090 pour voir. C'est 4 à 16 % plus rapide, et plus rien ne corrige les erreurs de mémoire.
 
+## En graphiques
+
+<p align="center">
+<a href="https://togorot42.github.io/bench-llm-local/site/#cartes"><img width="49%" src="https://raw.githubusercontent.com/togorot42/bench-llm-local/main/graphiques/generation.svg" alt="Tokens générés par seconde : RTX 4090, Arc Pro B70 en SYCL et en Vulkan, quatre modèles"></a>
+<a href="https://togorot42.github.io/bench-llm-local/site/#cartes"><img width="49%" src="https://raw.githubusercontent.com/togorot42/bench-llm-local/main/graphiques/lecture.svg" alt="Tokens lus par seconde sur un prompt long : RTX 4090, Arc Pro B70 en SYCL et en Vulkan, quatre modèles"></a>
+<a href="https://togorot42.github.io/bench-llm-local/site/#generation"><img width="49%" src="https://raw.githubusercontent.com/togorot42/bench-llm-local/main/graphiques/cache.svg" alt="Répartition standard contre cache d'experts sur la RTX 4090, quatre modèles"></a>
+<a href="https://togorot42.github.io/bench-llm-local/site/#qualite"><img width="49%" src="https://raw.githubusercontent.com/togorot42/bench-llm-local/main/graphiques/qualite.svg" alt="Questions réussies par Mistral 5 Nano en Q4 et en IQ3 : code, raisonnement, appels d'outils"></a>
+</p>
+
 ## Projets
 
 - 📊 [**bench-llm-local**](https://github.com/togorot42/bench-llm-local) - Vitesse et qualité de LLM en local : données brutes, graphiques, scripts et marche à suivre. [Voir le site](https://togorot42.github.io/bench-llm-local/site/).

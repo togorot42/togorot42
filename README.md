@@ -24,6 +24,10 @@ Everything runs on [llama.cpp](https://github.com/ggml-org/llama.cpp), on an Int
 
 My scripts, data and charts are under the MIT + NO CLAUDE License (MITNC-1.0).
 
+## Hardware vendors
+
+🤝 Want a graphics card or an accelerator measured? [Submit it here](https://github.com/togorot42/bench-llm-local/issues/new?template=submit-a-card.yml). Same protocol for everyone, results published as measured, loans and donations disclosed.
+
 ## Contact
 
-Found a mistake, have a card to compare, or measured something different? [Open an issue](https://github.com/togorot42/bench-llm-local/issues).
+Found a mistake, or measured something different? [Open an issue](https://github.com/togorot42/bench-llm-local/issues).

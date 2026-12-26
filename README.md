@@ -1,4 +1,4 @@
-<a href="https://togorot42.github.io/bench-llm-local/site/"><img align="right" width="400" src="https://raw.githubusercontent.com/togorot42/bench-llm-local/main/charts/best.svg" alt="Tokens generated per second with the best setting of each card: RTX 4090, Arc Pro B70, Radeon AI PRO R9700 and two RTX 5060 Ti, seven configurations"></a>
+<a href="https://togorot42.github.io/bench-llm-local/site/"><img align="right" width="400" src="https://raw.githubusercontent.com/togorot42/bench-llm-local/main/charts/best.svg" alt="Tokens generated per second with the best setting of each card, without and with MTP: RTX 4090, Arc Pro B70, Radeon AI PRO R9700 and two RTX 5060 Ti, seven models"></a>
 
 I run **LLMs locally**, on my own graphics cards, and I measure everything.
 
@@ -7,8 +7,6 @@ I run **LLMs locally**, on my own graphics cards, and I measure everything.
 A speed figure without the command, the version and the exact file is not worth much. So I publish all three, with the raw data, for anyone to repeat the measurement or prove it wrong.
 
 Everything runs on [llama.cpp](https://github.com/ggml-org/llama.cpp), on NVIDIA, AMD and Intel cards, **all measured in the same machine**: a Ryzen 9 9950X3D with 64 GB of DDR5.
-
-<br clear="right">
 
 ## Highlights
 
@@ -23,6 +21,8 @@ Everything runs on [llama.cpp](https://github.com/ggml-org/llama.cpp), on NVIDIA
 - 🔌 Saved energy almost for free: with [a limit of 210 W instead of 300](https://togorot42.github.io/bench-llm-local/site/#r9700-power), the R9700 loses 1 to 5% in generation and produces 20 to 41% more tokens per joule.
 
 - 🎯 Checked on 1,150 questions that [going from Q4 to IQ3](https://togorot42.github.io/bench-llm-local/site/#quality) costs nothing measurable in code, reasoning and tool calls. The quality tests follow the method of [llm-quant-bench](https://github.com/yrougy/llm-quant-bench) by Yves Rougy.
+
+<br clear="right">
 
 ## In charts
 
